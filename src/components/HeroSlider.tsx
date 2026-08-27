@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 
 const slides = [
@@ -7,10 +7,9 @@ const slides = [
     img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1920&q=80",
     h: "Freshness Sourced. Quality Delivered.",
     sub: "JSMT EXPORT connects quality agricultural products with professional buyers through dependable sourcing and supply.",
-    cta: "Explore Products",
   },
   {
-    img: "https://images.unsplash.com/photo-1506368249633-782a80ef6ea9?w=1920&q=80",
+    img: "https://images.unsplash.com/photo-1506377585622-bedcbb027afc?w=1920&q=80",
     h: "The Richness of Indian Agriculture",
     sub: "Premium spices — turmeric, chilli, coriander, cumin & more — sourced for aroma, colour and authenticity.",
   },
@@ -31,52 +30,77 @@ const slides = [
   },
 ];
 
+const FALLBACK = "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1920&q=80";
+
 export default function HeroSlider(){
   const [idx,setIdx]=useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const [paused,setPaused]=useState(false);
+
   useEffect(()=>{
+    if(paused) return;
     const id=setInterval(()=>setIdx(i=> (i+1)%slides.length), 3000);
     return ()=>clearInterval(id);
-  },[]);
+  },[paused]);
+
+  const onTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; setPaused(true); };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if(touchStartX.current===null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if(Math.abs(dx)>50){
+      if(dx<0) setIdx(i=> (i+1)%slides.length);
+      else setIdx(i=> (i-1+slides.length)%slides.length);
+    }
+    touchStartX.current=null;
+    setTimeout(()=>setPaused(false), 2500);
+  };
+
   return (
-    <section className="relative h-[86vh] min-h-[540px] max-h-[820px] overflow-hidden bg-[#0A1931]">
+    <section onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} className="relative h-[78vh] sm:h-[86vh] min-h-[480px] sm:min-h-[540px] max-h-[760px] sm:max-h-[820px] overflow-hidden bg-[#0A1931]">
       {slides.map((s,i)=>(
-        <div key={i} className={`absolute inset-0 transition-opacity duration-[1000ms] ${i===idx ? "opacity-100" : "opacity-0"}`}>
-          <img src={s.img} alt={s.h} className={`absolute inset-0 w-full h-full object-cover ${i===idx ? "animate-[kenBurns_6s_ease-out_forwards]" : ""}`} />
-          <style>{`@keyframes kenBurns{from{transform:scale(1)} to{transform:scale(1.08)}}`}</style>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1931]/90 via-[#0A1931]/35 to-[#0A1931]/20" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1931]/70 via-transparent to-transparent" />
+        <div key={i} className={`absolute inset-0 transition-opacity duration-[900ms] ${i===idx ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+          <img
+            src={s.img}
+            alt={s.h}
+            loading={i===0 ? "eager" : "lazy"}
+            decoding="async"
+            onError={(e)=>{ (e.target as HTMLImageElement).src = FALLBACK; }}
+            className={`absolute inset-0 w-full h-full object-cover object-center ${i===idx ? "animate-[kenBurns_6s_ease-out_forwards]" : ""}`}
+          />
+          <style>{`@keyframes kenBurns{from{transform:scale(1)} to{transform:scale(1.06)}}`}</style>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1931]/95 via-[#0A1931]/40 to-[#0A1931]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1931]/60 via-transparent to-transparent hidden sm:block" />
         </div>
       ))}
 
       <div className="relative h-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
-        <div className="max-w-3xl pt-10">
-          <div className="inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-10 bg-[#C5A253]" />
-            <span className="text-[#C5A253] text-[11px] tracking-[0.32em] font-bold uppercase">JSMT EXPORT • Aurangabad</span>
+        <div className="max-w-3xl w-full pt-4 sm:pt-10">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <span className="hidden sm:block h-px w-10 bg-[#C5A253]" />
+            <span className="text-[#C5A253] text-[10px] sm:text-[11px] tracking-[0.22em] sm:tracking-[0.32em] font-bold uppercase bg-black/20 sm:bg-transparent px-2.5 py-1 sm:p-0 rounded-full sm:rounded-none border border-[#C5A253]/20 sm:border-0">JSMT EXPORT • Aurangabad</span>
             <span className="hidden sm:inline-flex items-center gap-2 text-white/60 text-xs border border-white/15 rounded-full px-3 py-1">● Fresh • Premium • Trusted</span>
           </div>
-          <div key={idx} className="animate-[fadeIn_0.9s_ease]">
-            <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)}}`}</style>
-            <h1 className="font-heading text-[34px] sm:text-[48px] lg:text-[64px] font-bold leading-[0.95] text-white">
+          <div key={idx} className="animate-[fadeIn_0.7s_ease]">
+            <style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)}}`}</style>
+            <h1 className="font-heading text-[28px] xs:text-[30px] sm:text-[48px] lg:text-[60px] font-bold leading-[1.05] sm:leading-[0.95] text-white text-balance">
               {slides[idx].h.split(" ").slice(0,2).join(" ")} <span className="text-[#C5A253]">{slides[idx].h.split(" ").slice(2).join(" ")}</span>
             </h1>
-            <div className="mt-4 h-1 w-24 bg-gradient-to-r from-[#C5A253] to-transparent rounded-full" />
-            <p className="mt-5 text-white/80 text-[15px] sm:text-[17px] leading-relaxed max-w-xl">{slides[idx].sub}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="px-7 py-3.5 bg-[#C5A253] text-[#0A1931] font-bold tracking-widest uppercase text-xs sm:text-sm rounded-sm hover:bg-[#D4AF37] transition shadow-[0_8px_24px_rgba(197,162,83,0.4)]">Explore Products</Link>
-              <Link href="/contact" className="px-7 py-3.5 border border-white/30 text-white font-bold tracking-widest uppercase text-xs sm:text-sm rounded-sm hover:bg-white hover:text-[#0A1931] transition backdrop-blur">Contact JSMT EXPORT</Link>
+            <div className="mt-3 sm:mt-4 h-1 w-16 sm:w-24 bg-gradient-to-r from-[#C5A253] to-transparent rounded-full" />
+            <p className="mt-4 sm:mt-5 text-white/85 text-[14px] sm:text-[17px] leading-relaxed max-w-xl pr-2">{slides[idx].sub}</p>
+            <div className="mt-6 sm:mt-8 flex flex-col xs:flex-row flex-wrap gap-3">
+              <Link href="/products" className="px-6 sm:px-7 py-3.5 bg-[#C5A253] text-[#0A1931] font-bold tracking-widest uppercase text-xs sm:text-sm rounded-sm hover:bg-[#D4AF37] transition shadow-[0_8px_24px_rgba(197,162,83,0.4)] text-center min-h-[48px] flex items-center justify-center">Explore Products</Link>
+              <Link href="/contact" className="px-6 sm:px-7 py-3.5 border border-white/30 text-white font-bold tracking-widest uppercase text-xs sm:text-sm rounded-sm hover:bg-white hover:text-[#0A1931] transition backdrop-blur bg-white/5 sm:bg-transparent text-center min-h-[48px] flex items-center justify-center">Contact JSMT EXPORT</Link>
             </div>
           </div>
-          <div className="mt-8 flex items-center gap-2">
+          <div className="mt-6 sm:mt-8 flex items-center gap-2">
             {slides.map((_,i)=>(
-              <button key={i} onClick={()=>setIdx(i)} className={`transition-all rounded-full ${i===idx ? "w-8 h-2 bg-[#C5A253]" : "w-2 h-2 bg-white/40 hover:bg-white/70"}`} aria-label={`Go to slide ${i+1}`} />
+              <button key={i} onClick={()=>setIdx(i)} aria-label={`Go to slide ${i+1}`} className={`transition-all rounded-full min-h-[12px] min-w-[12px] flex items-center justify-center ${i===idx ? "w-8 h-2 bg-[#C5A253]" : "w-2.5 h-2.5 sm:w-2 sm:h-2 bg-white/50 hover:bg-white/80"}`} />
             ))}
-            <span className="ml-4 text-white/50 text-xs tracking-widest">0{idx+1} / 0{slides.length}</span>
+            <span className="ml-3 text-white/50 text-[11px] sm:text-xs tracking-widest">0{idx+1} / 0{slides.length}</span>
           </div>
         </div>
       </div>
 
-      {/* bottom gold bar + info strip */}
       <div className="absolute bottom-0 inset-x-0">
         <div className="h-1 bg-gradient-to-r from-[#C5A253] via-[#F0D78C] to-[#C5A253]" />
         <div className="hidden lg:flex bg-[#0A1931]/90 backdrop-blur border-t border-[#C5A253]/20">

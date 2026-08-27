@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import LoadingScreen from "@/components/LoadingScreen";
+import GlobalImageFallback from "@/components/GlobalImageFallback";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -27,9 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${playfair.variable} ${manrope.variable} ${cormorant.variable} scroll-smooth`}>
       <body className="min-h-screen bg-[#FFFDF7] antialiased overflow-x-hidden">
+        <GlobalImageFallback />
         <LoadingScreen />
         <Header />
-        <main>{children}</main>
+        <main className="overflow-x-hidden">{children}</main>
         <Footer />
         <FloatingActions />
       </body>

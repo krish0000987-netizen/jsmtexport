@@ -58,7 +58,7 @@ export default function About(){
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {t:"Trust", d:"Honest dealing and transparent communication.", img:"https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&q=80"},
-              {t:"Quality", d:"Product suitability and freshness come first.", img:"https://images.unsplash.com/photo-1512621776952-a57141f2eefd?w=600&q=80"},
+              {t:"Quality", d:"Product suitability and freshness come first.", img:"https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=600&q=80"},
               {t:"Integrity", d:"Doing what we commit — no inflated claims.", img:"https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&q=80"},
               {t:"Reliability", d:"Coordinated supply with buyer timelines.", img:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"},
               {t:"Customer Focus", d:"Requirements understood before sourcing.", img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80"},

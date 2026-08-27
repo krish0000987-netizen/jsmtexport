@@ -5,13 +5,13 @@ export const metadata = { title: "Fresh Fruits | JSMT EXPORT — Nature's Freshn
 
 const fruits = [
   {name:"Mango", img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=700&q=80", season:"Apr — Jul", appearance:"Golden-yellow, aromatic, firm-to-soft as per stage"},
-  {name:"Pomegranate", img:"https://images.unsplash.com/photo-1615484477778-ca3b03c8c8d7?w=700&q=80", season:"Year-round (peak Oct–Feb)", appearance:"Deep red arils, glossy skin"},
-  {name:"Grapes", img:"https://images.unsplash.com/photo-1596364555484-47e6ddac53ca?w=700&q=80", season:"Dec — Apr", appearance:"Plump, uniform bunches"},
+  {name:"Pomegranate", img:"https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=700&q=80", season:"Year-round (peak Oct–Feb)", appearance:"Deep red arils, glossy skin"},
+  {name:"Grapes", img:"https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=700&q=80", season:"Dec — Apr", appearance:"Plump, uniform bunches"},
   {name:"Orange / Citrus", img:"https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?w=700&q=80", season:"Nov — Feb", appearance:"Bright orange, juicy segments"},
   {name:"Banana", img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=700&q=80", season:"Year-round", appearance:"Even colour, stage coordinated"},
   {name:"Papaya", img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&q=80", season:"Year-round", appearance:"Orange flesh, tropical aroma"},
   {name:"Guava", img:"https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=700&q=80", season:"Aug — Mar", appearance:"Pale green to yellow, fragrant"},
-  {name:"Apple", img:"https://images.unsplash.com/photo-1568702846914-96b305d2aa34?w=700&q=80", season:"Seasonal / Stored", appearance:"Crisp, variety per availability"},
+  {name:"Apple", img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=700&q=80", season:"Seasonal / Stored", appearance:"Crisp, variety per availability"},
 ];
 
 export default function FreshFruits(){

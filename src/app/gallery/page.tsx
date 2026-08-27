@@ -7,7 +7,7 @@ const images: {src:string; cat: typeof categories[number]}[] = [
   {src:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900&q=80", cat:"Spices"},
   {src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80", cat:"Agriculture"},
   {src:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&q=80", cat:"Logistics"},
-  {src:"https://images.unsplash.com/photo-1512621776952-a57141f2eefd?w=900&q=80", cat:"Sourcing"},
+  {src:"https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=900&q=80", cat:"Sourcing"},
   {src:"https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=80", cat:"Agriculture"},
   {src:"https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=900&q=80", cat:"Packaging"},
   {src:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80", cat:"Packaging"},

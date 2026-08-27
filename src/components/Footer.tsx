@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#070F24] text-white relative overflow-hidden border-t border-[#C5A253]/20">
+    <footer className="bg-[#070F24] text-white relative overflow-hidden border-t border-[#C5A253]/20 pb-16 lg:pb-0">
       <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage:"radial-gradient(circle at 1px 1px, #C5A253 1px, transparent 0)", backgroundSize:"32px 32px"}} />
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#C5A253]/40 to-transparent" />
       <div className="relative max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">

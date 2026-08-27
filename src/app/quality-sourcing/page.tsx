@@ -5,7 +5,7 @@ export const metadata = { title: "Quality & Sourcing | JSMT EXPORT" };
 const steps = [
   {n:"01", t:"Source", d:"Identify suitable agricultural products and suppliers aligned to buyer needs.", img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=80"},
   {n:"02", t:"Select", d:"Focus on suitable product quality, appearance and buyer requirements.", img:"https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=700&q=80"},
-  {n:"03", t:"Inspect", d:"Review product condition and quality considerations before coordination.", img:"https://images.unsplash.com/photo-1512621776952-a57141f2eefd?w=700&q=80"},
+  {n:"03", t:"Inspect", d:"Review product condition and quality considerations before coordination.", img:"https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=700&q=80"},
   {n:"04", t:"Prepare", d:"Coordinate appropriate handling and packaging requirements.", img:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80"},
   {n:"05", t:"Supply", d:"Coordinate supply according to agreed requirements and communication.", img:"https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=700&q=80"},
 ];

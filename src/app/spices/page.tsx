@@ -5,10 +5,10 @@ export const metadata = { title: "Spices | JSMT EXPORT — The Authentic Flavour
 const spices = [
   {name:"Turmeric", hindi:"Haldi", desc:"Golden, earthy, high colour — pure and carefully sourced.", img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=700&q=80"},
   {name:"Red Chilli", hindi:"Lal Mirch", desc:"Vibrant red, heat and colour balanced per buyer spec.", img:"https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=700&q=80"},
-  {name:"Coriander", hindi:"Dhania", desc:"Fragrant, citrus notes — cleaned and packed to requirement.", img:"https://images.unsplash.com/photo-1506368249633-782a80ef6ea9?w=700&q=80"},
+  {name:"Coriander", hindi:"Dhania", desc:"Fragrant, citrus notes — cleaned and packed to requirement.", img:"https://images.unsplash.com/photo-1506377585622-bedcbb027afc?w=700&q=80"},
   {name:"Cumin", hindi:"Jeera", desc:"Warm, aromatic — grade and packing coordinated.", img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=700&q=80"},
   {name:"Black Pepper", hindi:"Kali Mirch", desc:"Bold, pungent — the king of spices, sourced with care.", img:"https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=700&q=80"},
-  {name:"Other Indian Spices", hindi:"Anya Masale", desc:"Enquire for additional spice requirements — we coordinate sourcing.", img:"https://images.unsplash.com/photo-1506368249633-782a80ef6ea9?w=700&q=80"},
+  {name:"Other Indian Spices", hindi:"Anya Masale", desc:"Enquire for additional spice requirements — we coordinate sourcing.", img:"https://images.unsplash.com/photo-1506377585622-bedcbb027afc?w=700&q=80"},
 ];
 
 export default function Spices(){

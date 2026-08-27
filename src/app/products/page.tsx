@@ -5,19 +5,19 @@ export const metadata = { title: "Products | JSMT EXPORT — Fruits, Spices & Ag
 
 const fruits = [
   {name:"Mango", img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80", desc:"Seasonal premium mango varieties — appearance & freshness prioritized."},
-  {name:"Pomegranate", img:"https://images.unsplash.com/photo-1615484477778-ca3b03c8c8d7?w=600&q=80", desc:"Ruby-red, carefully selected for size and freshness."},
+  {name:"Pomegranate", img:"https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=600&q=80", desc:"Ruby-red, carefully selected for size and freshness."},
   {name:"Orange", img:"https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?w=600&q=80", desc:"Citrus freshness, hand-selected for buyer specs."},
-  {name:"Grapes", img:"https://images.unsplash.com/photo-1596364555484-47e6ddac53ca?w=600&q=80", desc:"Sweet, firm bunches — packaging coordinated per need."},
+  {name:"Grapes", img:"https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=600&q=80", desc:"Sweet, firm bunches — packaging coordinated per need."},
   {name:"Banana", img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&q=80", desc:"Farm-fresh, stage and handling confirmed on enquiry."},
-  {name:"Apple", img:"https://images.unsplash.com/photo-1568702846914-96b305d2aa34?w=600&q=80", desc:"Crisp selection — variety & grade as per availability."},
+  {name:"Apple", img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80", desc:"Crisp selection — variety & grade as per availability."},
   {name:"Papaya", img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80", desc:"Tropical freshness with careful post-harvest handling."},
   {name:"Guava", img:"https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=600&q=80", desc:"Aromatic, fresh-picked — enquire for seasonality."},
 ];
 const spices = [
   {name:"Turmeric", img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80", desc:"Vibrant colour, earthy aroma — pure & carefully sourced."},
   {name:"Red Chilli", img:"https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=600&q=80", desc:"Heat, colour & pungency as per buyer requirement."},
-  {name:"Coriander", img:"https://images.unsplash.com/photo-1615484477778-ca3b03c8c8d7?w=600&q=80", desc:"Fragrant seeds, cleaned and packed to spec."},
-  {name:"Cumin", img:"https://images.unsplash.com/photo-1506368249633-782a80ef6ea9?w=600&q=80", desc:"Aromatic cumin — grade coordinated on enquiry."},
+  {name:"Coriander", img:"https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=600&q=80", desc:"Fragrant seeds, cleaned and packed to spec."},
+  {name:"Cumin", img:"https://images.unsplash.com/photo-1506377585622-bedcbb027afc?w=600&q=80", desc:"Aromatic cumin — grade coordinated on enquiry."},
   {name:"Black Pepper", img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80", desc:"Bold, pungent — premium quality sourcing."},
   {name:"Other Indian Spices", img:"https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=600&q=80", desc:"Enquire for additional spice requirements."},
 ];
